@@ -27,7 +27,7 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <meta name="theme-color" content="#122118">
-    <link rel="stylesheet" href="./src/main.css?v=20261215b">
+    <link rel="stylesheet" href="./src/main.css?v=20261215d">
     <!-- Angaben für Suchmaschinen. Bei Preis- oder Kontaktänderungen bitte hier mit anpassen. -->
     <script type="application/ld+json">
     {
@@ -95,7 +95,7 @@
 
 <body>
     <header id="header">
-        <a href="#" class="logo">Schwarzwald</a>
+        <a href="#" class="logo">Kapellenberg</a>
         <nav>
             <ul class="nav-links">
                 <li><a href="#about">
@@ -124,11 +124,11 @@
         </nav>
         <div class="header-actions">
             <div class="lang-switch">
-                <span class="lang-btn" data-lang="de">DE</span>
+                <button type="button" class="lang-btn" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
                 <span>|</span>
-                <span class="lang-btn" data-lang="en">EN</span>
+                <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English">EN</button>
             </div>
-            <a href="#contact" class="btn">
+            <a href="#anfrage" class="btn">
                 <span data-de="Verfügbarkeit anfragen">Verfügbarkeit anfragen</span>
                 <span data-en="Check availability">Check availability</span>
             </a>
@@ -576,7 +576,7 @@
                                         <span data-de="Endreinigung">Endreinigung</span>
                                         <span data-en="Final cleaning">Final cleaning</span>
                                     </span>
-                                    <span style="font-weight: 600; color: #10b981;">
+                                    <span style="font-weight: 600; color: var(--color-positive);">
                                         <span data-de="Inklusive">Inklusive</span>
                                         <span data-en="Included">Included</span>
                                     </span>
@@ -586,7 +586,7 @@
                                         <span data-de="KONUS-Gästekarte">KONUS-Gästekarte</span>
                                         <span data-en="KONUS Guest Card">KONUS Guest Card</span>
                                     </span>
-                                    <span style="font-weight: 600; color: #10b981;">
+                                    <span style="font-weight: 600; color: var(--color-positive);">
                                         <span data-de="Gratis">Gratis</span>
                                         <span data-en="Free">Free</span>
                                     </span>
@@ -690,7 +690,7 @@
         <!-- Contact -->
         <section id="contact">
             <div class="container">
-                <div class="grid grid-2" style="align-items: center;">
+                <div class="grid grid-2" style="align-items: start;">
                     <div class="reveal">
                         <span class="section-subtitle" style="text-align: left;">
                             <span data-de="Kontakt & Anfrage">Kontakt & Anfrage</span>
@@ -713,7 +713,7 @@
                         </p>
 
                         <div style="margin-bottom: 30px; display: flex; align-items: center; gap: 20px;">
-                            <img src="./images/petra_gottfried.jpg" alt="Petra und Gottfried Gieringer"
+                            <img src="./images/petra_gottfried.jpg" alt="Petra und Gottfried Gieringer" width="80" height="80" loading="lazy"
                                 style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 2px solid var(--color-secondary); box-shadow: var(--shadow-sm);">
                             <div>
                                 <h4
@@ -725,70 +725,90 @@
                             </div>
                         </div>
 
-
-                        <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 30px;">
-                            <div style="background: var(--color-secondary-soft); padding: 12px; border-radius: 50%;">
-                                <i data-lucide="map-pin"
-                                    style="color: var(--color-primary); width: 20px; height: 20px;"></i>
-                            </div>
-                            <div>
-                                <h4 style="font-family: var(--font-body); font-weight: 600; margin-bottom: 5px;">
-                                    <span data-de="Unsere Adresse">Unsere Adresse</span>
-                                    <span data-en="Our Address">Our Address</span>
-                                </h4>
-                                <p style="color: var(--color-text-muted);">Petra und Gottfried
-                                    Gieringer<br>Kapellenstrasse 13<br>77740 Bad Peterstal-Griesbach</p>
-                            </div>
-                        </div>
+                        <ul class="contact-list">
+                            <li class="contact-row">
+                                <span class="contact-icon"><i data-lucide="map-pin"></i></span>
+                                <div>
+                                    <h4><span data-de="Unsere Adresse">Unsere Adresse</span><span data-en="Our Address">Our Address</span></h4>
+                                    <p>Petra und Gottfried Gieringer<br>Kapellenstrasse 13<br>77740 Bad Peterstal-Griesbach</p>
+                                </div>
+                            </li>
+                            <li class="contact-row">
+                                <span class="contact-icon"><i data-lucide="phone"></i></span>
+                                <div>
+                                    <h4><span data-de="Telefon">Telefon</span><span data-en="Phone">Phone</span></h4>
+                                    <p><a class="contact-link" href="tel:+497806910504">+49 (0)7806 910504</a></p>
+                                </div>
+                            </li>
+                            <li class="contact-row">
+                                <span class="contact-icon"><i data-lucide="smartphone"></i></span>
+                                <div>
+                                    <h4><span data-de="Mobil">Mobil</span><span data-en="Mobile">Mobile</span></h4>
+                                    <p><a class="contact-link" href="tel:+491703013777">+49 (0)170 3013777</a></p>
+                                </div>
+                            </li>
+                            <li class="contact-row">
+                                <span class="contact-icon"><i data-lucide="mail"></i></span>
+                                <div>
+                                    <h4><span data-de="E-Mail">E-Mail</span><span data-en="Email">Email</span></h4>
+                                    <p><a class="contact-link" href="mailto:info@ferienwohnung-am-kapellenberg.de">info@ferienwohnung-am-kapellenberg.de</a></p>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="card reveal" style="border: 1px solid rgba(0,0,0,0.05);">
-                        <div
-                            style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid rgba(0,0,0,0.03);">
-                            <i data-lucide="phone" style="color: var(--color-secondary); width: 24px;"></i>
-                            <div>
-                                <p
-                                    style="font-size: 0.85rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 1px;">
-                                    <span data-de="Telefon">Telefon</span>
-                                    <span data-en="Phone">Phone</span>
-                                </p>
-                                <p style="font-size: 1.1rem; font-weight: 500;"><a class="contact-link" href="tel:+497806910504">+49 (0)7806 910504</a></p>
+
+                    <!-- Anfrageformular: sendet nichts an einen Server, sondern öffnet das E-Mail-Programm
+                         der Gäste mit einer vorbereiteten Nachricht (siehe main.js). -->
+                    <div class="card reveal" id="anfrage" style="border: 1px solid rgba(0,0,0,0.05);">
+                        <h3 class="inquiry-title">
+                            <span data-de="Verfügbarkeit anfragen">Verfügbarkeit anfragen</span>
+                            <span data-en="Check availability">Check availability</span>
+                        </h3>
+                        <form class="inquiry-form" data-inquiry-form data-email="info@ferienwohnung-am-kapellenberg.de">
+                            <div class="form-row">
+                                <label class="field">
+                                    <span class="field-label"><span data-de="Anreise">Anreise</span><span data-en="Arrival">Arrival</span></span>
+                                    <input type="date" name="arrival" required>
+                                </label>
+                                <label class="field">
+                                    <span class="field-label"><span data-de="Abreise">Abreise</span><span data-en="Departure">Departure</span></span>
+                                    <input type="date" name="departure" required>
+                                </label>
                             </div>
-                        </div>
-                        <div
-                            style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid rgba(0,0,0,0.03);">
-                            <i data-lucide="smartphone" style="color: var(--color-secondary); width: 24px;"></i>
-                            <div>
-                                <p
-                                    style="font-size: 0.85rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 1px;">
-                                    <span data-de="Mobil">Mobil</span>
-                                    <span data-en="Mobile">Mobile</span>
-                                </p>
-                                <p style="font-size: 1.1rem; font-weight: 500;"><a class="contact-link" href="tel:+491703013777">+49 (0)170 3013777</a></p>
+                            <p class="form-nights" data-nights aria-live="polite"></p>
+                            <div class="form-row">
+                                <label class="field">
+                                    <span class="field-label"><span data-de="Personen">Personen</span><span data-en="Guests">Guests</span></span>
+                                    <select name="guests">
+                                        <option value="1">1</option>
+                                        <option value="2" selected>2</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span class="field-label"><span data-de="Ihr Name">Ihr Name</span><span data-en="Your name">Your name</span></span>
+                                    <input type="text" name="name" autocomplete="name" required>
+                                </label>
                             </div>
-                        </div>
-                        <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 40px;">
-                            <i data-lucide="mail" style="color: var(--color-secondary); width: 24px;"></i>
-                            <div>
-                                <p
-                                    style="font-size: 0.85rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 1px;">
-                                    <span data-de="E-Mail">E-Mail</span>
-                                    <span data-en="Email">Email</span>
-                                </p>
-                                <p style="font-size: 1.1rem; font-weight: 500;"><a class="contact-link" href="mailto:info@ferienwohnung-am-kapellenberg.de">info@ferienwohnung-am-kapellenberg.de</a></p>
-                            </div>
-                        </div>
-                        <div style="display: grid; gap: 12px;">
-                            <a href="mailto:info@ferienwohnung-am-kapellenberg.de" class="btn"
-                                style="width: 100%; text-align: center;">
-                                <span data-de="E-Mail-Programm öffnen">E-Mail-Programm öffnen</span>
-                                <span data-en="Open email app">Open email app</span>
-                            </a>
-                            <button type="button" class="btn" data-copy-email="info@ferienwohnung-am-kapellenberg.de"
-                                style="width: 100%; text-align: center; background: transparent; color: var(--color-primary);">
+                            <label class="field">
+                                <span class="field-label"><span data-de="Nachricht (optional)">Nachricht (optional)</span><span data-en="Message (optional)">Message (optional)</span></span>
+                                <textarea name="message" rows="3"></textarea>
+                            </label>
+                            <button type="submit" class="btn" style="width: 100%;">
+                                <span data-de="Anfrage per E-Mail senden">Anfrage per E-Mail senden</span>
+                                <span data-en="Send enquiry by email">Send enquiry by email</span>
+                            </button>
+                            <p class="form-note">
+                                <span data-de="Öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Wir erhalten Ihre Angaben erst, wenn Sie die E-Mail absenden.">Öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Wir erhalten Ihre Angaben erst, wenn Sie die E-Mail absenden.</span>
+                                <span data-en="Opens your email app with a prepared message. We only receive your details once you send the email.">Opens your email app with a prepared message. We only receive your details once you send the email.</span>
+                            </p>
+                            <p class="form-status" data-inquiry-status aria-live="polite"></p>
+                        </form>
+                        <div class="inquiry-fallback">
+                            <button type="button" class="btn btn-ghost" data-copy-email="info@ferienwohnung-am-kapellenberg.de" style="width: 100%;">
                                 <span data-de="E-Mail-Adresse kopieren">E-Mail-Adresse kopieren</span>
                                 <span data-en="Copy email address">Copy email address</span>
                             </button>
-                            <p data-copy-status aria-live="polite" style="margin: 0; text-align: center; font-size: .85rem; color: var(--color-text-muted);"></p>
+                            <p class="form-status" data-copy-status aria-live="polite"></p>
                         </div>
                     </div>
                 </div>
@@ -881,7 +901,7 @@
         </div>
     </footer>
 
-    <script src="./src/main.js?v=20261215b" type="module"></script>
+    <script src="./src/main.js?v=20261215d" type="module"></script>
 </body>
 
 </html>

@@ -115,7 +115,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     const target = document.querySelector(href);
     if (target) {
       const headerHeight = document.querySelector('header').offsetHeight;
-      const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - (headerHeight - 10);
+      // Sections bring their own top padding; anything else (e.g. the enquiry card) gets a little air.
+      const offset = target.matches('section') ? headerHeight - 10 : headerHeight + 16;
+      const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
 
       window.scrollTo({
         top: targetPosition,
@@ -128,81 +130,145 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Premium Lightbox for Gallery
-const galleryItems = document.querySelectorAll('.gallery-item');
+// Lightbox for the gallery: next/previous buttons, arrow keys, swipe, Escape to close.
+const galleryItems = [...document.querySelectorAll('.gallery-item')];
 if (galleryItems.length > 0) {
   const lightbox = document.createElement('div');
-  lightbox.id = 'lightbox';
-  lightbox.style.cssText = `
-        position: fixed;
-        z-index: 2000;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(18, 33, 24, 0.98);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    `;
-
-  const lightboxImg = document.createElement('img');
-  lightboxImg.style.cssText = `
-        max-width: 90%;
-        max-height: 80%;
-        border-radius: 8px;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        transform: scale(0.9);
-        transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    `;
-
-  lightbox.appendChild(lightboxImg);
+  lightbox.className = 'lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'Bildergalerie / Photo gallery');
+  lightbox.innerHTML = `
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Schließen / Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Vorheriges Bild / Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <img class="lightbox-img" alt="">
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Nächstes Bild / Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <p class="lightbox-count" aria-live="polite"></p>`;
   document.body.appendChild(lightbox);
 
-  galleryItems.forEach(item => {
-    item.addEventListener('click', () => {
-      const img = item.querySelector('img');
-      lightboxImg.src = img.src;
-      lightbox.style.display = 'flex';
-      setTimeout(() => {
-        lightboxImg.style.transform = 'scale(1)';
-      }, 10);
+  const lightboxImg = lightbox.querySelector('.lightbox-img');
+  const counter = lightbox.querySelector('.lightbox-count');
+  let current = 0;
+  let opener = null;
+
+  const show = (index) => {
+    current = (index + galleryItems.length) % galleryItems.length;
+    const img = galleryItems[current].querySelector('img');
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    counter.textContent = `${current + 1} / ${galleryItems.length}`;
+  };
+  const openLightbox = (index) => {
+    opener = document.activeElement;
+    show(index);
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lightbox.querySelector('.lightbox-close').focus();
+  };
+  const closeLightbox = () => {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    opener?.focus?.();
+  };
+
+  galleryItems.forEach((item, index) => {
+    // Reachable and usable with the keyboard, not just the mouse.
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', `${item.querySelector('img')?.alt || 'Foto'} – vergrößern / enlarge`);
+    item.addEventListener('click', () => openLightbox(index));
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLightbox(index);
+      }
     });
   });
 
-  const closeLightbox = () => {
-    lightboxImg.style.transform = 'scale(0.9)';
-    setTimeout(() => {
-      lightbox.style.display = 'none';
-    }, 300);
-  };
-  lightbox.addEventListener('click', closeLightbox);
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox();
+  lightbox.querySelector('.lightbox-prev').addEventListener('click', () => show(current - 1));
+  lightbox.querySelector('.lightbox-next').addEventListener('click', () => show(current + 1));
+  lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  // A click on the dark backdrop closes; clicks on the photo or the buttons do not.
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
   });
-}
 
-// Multi-language Support
-const langBtns = document.querySelectorAll('.lang-btn');
-const setLanguage = (lang) => {
-  document.body.className = document.body.className.replace(/lang-\w+/, '');
-  document.body.classList.add(`lang-${lang}`);
-  langBtns.forEach(btn => {
-    if (btn.dataset.lang === lang) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
+  document.addEventListener('keydown', (event) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+    if (event.key === 'Tab') {
+      // Keep the focus inside the dialog.
+      const buttons = [...lightbox.querySelectorAll('button')];
+      const position = buttons.indexOf(document.activeElement);
+      event.preventDefault();
+      buttons[(position + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
     }
   });
 
+  // Swipe left/right on touch screens.
+  let touchStartX = null;
+  let touchStartY = null;
+  lightbox.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+  }, { passive: true });
+  lightbox.addEventListener('touchend', (event) => {
+    if (touchStartX === null) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}
+
+// Multi-language Support
+// The choice is intentionally not stored in cookies or local storage. Instead it travels in the
+// address (?lang=en), so it survives a change of page and a shared link opens in the same language.
+const DEFAULT_LANG = 'de';
+const SUPPORTED_LANGS = ['de', 'en'];
+const langBtns = document.querySelectorAll('.lang-btn');
+
+const withLang = (url, lang) => {
+  if (lang === DEFAULT_LANG) url.searchParams.delete('lang');
+  else url.searchParams.set('lang', lang);
+  return url;
 };
 
-// The language choice is intentionally not stored in cookies or local storage.
-setLanguage('de');
+const setLanguage = (lang) => {
+  document.body.className = document.body.className.replace(/lang-\w+/, '');
+  document.body.classList.add(`lang-${lang}`);
+  document.documentElement.lang = lang;
+  langBtns.forEach(btn => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  // Carry the language to the other pages of this site …
+  document.querySelectorAll('a[href]').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || /^(mailto|tel):/i.test(href)) return;
+    const url = new URL(href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+    link.href = withLang(url, lang).toString();
+  });
+  // … and keep it in this page's address without adding a history entry.
+  const here = withLang(new URL(window.location.href), lang);
+  if (here.toString() !== window.location.href) history.replaceState(history.state, '', here);
+
+  document.dispatchEvent(new CustomEvent('site:language', { detail: lang }));
+};
+
+const requestedLang = new URLSearchParams(window.location.search).get('lang');
+setLanguage(SUPPORTED_LANGS.includes(requestedLang) ? requestedLang : DEFAULT_LANG);
 
 langBtns.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -233,5 +299,88 @@ document.querySelectorAll('[data-copy-email]').forEach((button) => {
     } catch {
       status.textContent = english ? `Please copy this email address: ${email}` : `Bitte kopieren Sie diese E-Mail-Adresse: ${email}`;
     }
+  });
+});
+
+// Availability enquiry: nothing is sent to a server. The form only prepares an email in the
+// visitor's own mail app, so no personal data reaches us before they press "send" there.
+document.querySelectorAll('[data-inquiry-form]').forEach((form) => {
+  const { arrival, departure, guests, name, message } = form.elements;
+  const nightsEl = form.querySelector('[data-nights]');
+  const status = form.querySelector('[data-inquiry-status]');
+  const isEnglish = () => document.body.classList.contains('lang-en');
+
+  const toISO = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const parse = (value) => (value ? new Date(`${value}T00:00:00`) : null);
+  const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+  const nightsBetween = (from, to) => Math.round((to - from) / 86400000);
+  // English spells the month out ("Sat, 12 Jun 2027") so day and month cannot be mixed up.
+  const formatDate = (date) => (isEnglish()
+    ? date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+    : date.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }));
+  const nightsText = (nights) => (isEnglish()
+    ? `${nights} ${nights === 1 ? 'night' : 'nights'}`
+    : `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'}`);
+
+  const today = new Date();
+  arrival.min = toISO(today);
+
+  const sync = () => {
+    const from = parse(arrival.value);
+    departure.min = toISO(addDays(from || today, 1));
+    if (from && departure.value && parse(departure.value) <= from) departure.value = '';
+    const to = parse(departure.value);
+    nightsEl.textContent = from && to ? nightsText(nightsBetween(from, to)) : '';
+  };
+  arrival.addEventListener('change', sync);
+  departure.addEventListener('change', sync);
+  document.addEventListener('site:language', sync);
+  sync();
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const from = parse(arrival.value);
+    const to = parse(departure.value);
+    if (!from || !to || to <= from) return;
+    const english = isEnglish();
+    const nights = nightsText(nightsBetween(from, to));
+    const note = message.value.trim();
+
+    const subject = english
+      ? `Availability enquiry ${formatDate(from)} – ${formatDate(to)}`
+      : `Verfügbarkeitsanfrage ${formatDate(from)} – ${formatDate(to)}`;
+    const lines = english
+      ? [
+        'Dear Mr and Mrs Gieringer,',
+        '',
+        'I would like to ask whether the holiday apartment on the Kapellenberg is available:',
+        '',
+        `Arrival: ${formatDate(from)}`,
+        `Departure: ${formatDate(to)} (${nights})`,
+        `Guests: ${guests.value}`,
+        ...(note ? ['', note] : []),
+        '',
+        'Kind regards',
+        name.value.trim()
+      ]
+      : [
+        'Guten Tag Frau und Herr Gieringer,',
+        '',
+        'ich möchte die Verfügbarkeit der Ferienwohnung am Kapellenberg anfragen:',
+        '',
+        `Anreise: ${formatDate(from)}`,
+        `Abreise: ${formatDate(to)} (${nights})`,
+        `Personen: ${guests.value}`,
+        ...(note ? ['', note] : []),
+        '',
+        'Mit freundlichen Grüßen',
+        name.value.trim()
+      ];
+
+    const email = form.dataset.email;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+    status.textContent = english
+      ? `Your email app should open now. If it does not, please write to ${email} or call us.`
+      : `Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie bitte an ${email} oder rufen Sie uns an.`;
   });
 });

@@ -6,6 +6,9 @@
   --color-secondary: #CBB682;
   /* Refined gold/sand */
   --color-secondary-soft: rgba(203, 182, 130, 0.15);
+  /* Darker gold for small text on light backgrounds (contrast ≥ 4.5:1). */
+  --color-secondary-text: #836B2F;
+  --color-positive: #047857;
   --color-bg-light: #FDFCFB;
   /* Brighter, cleaner warm ivory */
   /* Brighter, cleaner warm ivory */
@@ -74,6 +77,12 @@ h4 {
 
 a {
   transition: var(--transition-smooth);
+}
+
+/* Visible keyboard focus everywhere (mouse and touch users never see it). */
+:focus-visible {
+  outline: 3px solid var(--color-secondary-text);
+  outline-offset: 3px;
 }
 
 /* --- Layout Components --- */
@@ -349,7 +358,8 @@ section {
   letter-spacing: 4px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-secondary);
+  /* Sections on dark backgrounds override this inline with the lighter gold. */
+  color: var(--color-secondary-text);
   margin-bottom: 16px;
 }
 
@@ -704,8 +714,13 @@ header.scrolled .lang-switch {
 }
 
 .lang-btn {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
   cursor: pointer;
-  opacity: 0.5;
+  opacity: 0.6;
   transition: var(--transition-smooth);
 }
 
@@ -974,7 +989,8 @@ footer {
 }
 
 .contact-link:hover {
-  color: var(--color-secondary);
+  color: var(--color-secondary-text);
+  text-decoration: underline;
 }
 
 .card-legal {
@@ -1269,5 +1285,283 @@ footer {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* --- Contact details --- */
+
+.contact-list {
+  list-style: none;
+  display: grid;
+  gap: 22px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.contact-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: var(--color-primary);
+  background: var(--color-secondary-soft);
+  border-radius: 50%;
+}
+
+.contact-row h4 {
+  margin-bottom: 3px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contact-row p {
+  color: var(--color-text-muted);
+}
+
+/* --- Enquiry form --- */
+
+.inquiry-title {
+  margin-bottom: 22px;
+  font-size: 1.6rem;
+}
+
+.inquiry-form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 14px;
+  font: inherit;
+  /* 16px keeps iPhones from zooming in when a field is tapped. */
+  font-size: 16px;
+  color: var(--color-text-dark);
+  background-color: #fff;
+  border: 1px solid rgba(18, 33, 24, 0.28);
+  border-radius: 10px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field select {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23122118' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--color-primary);
+  outline-offset: 1px;
+}
+
+.form-nights {
+  margin: -6px 0 0;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.form-note {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.form-status {
+  margin: 0;
+  font-size: .85rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.form-nights:empty,
+.form-status:empty {
+  display: none;
+}
+
+.inquiry-fallback {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.btn-ghost {
+  color: var(--color-primary);
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Gallery lightbox --- */
+
+.gallery-item:focus-visible {
+  outline-offset: 4px;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 33, 24, 0.97);
+  touch-action: pan-y;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-img {
+  max-width: min(92vw, 1400px);
+  max-height: 80vh;
+  max-height: 80dvh;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lightbox-btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: #fff;
+  background: rgba(18, 33, 24, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox-btn:hover {
+  color: var(--color-primary);
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.lightbox-btn:focus-visible {
+  outline-color: var(--color-secondary);
+}
+
+.lightbox-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lightbox-close {
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
+
+.lightbox-count {
+  position: absolute;
+  right: 0;
+  bottom: 26px;
+  left: 0;
+  margin: 0;
+  font-size: .85rem;
+  letter-spacing: 2px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+
+/* Phones: arrows sit below the photo instead of covering it. */
+@media (max-width: 640px) {
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
+
+  .lightbox-prev {
+    left: 20px;
+  }
+
+  .lightbox-next {
+    right: 20px;
+  }
+
+  .lightbox-img {
+    max-height: 72vh;
+    max-height: 72dvh;
   }
 }
