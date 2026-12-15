@@ -16,7 +16,8 @@
         content="Exklusive Ferienwohnung in Bad Peterstal-Griesbach. Erleben Sie modernen Komfort und Naturpanorama.">
     <meta property="og:image" content="./images/background_BF.png">
 
-    <link rel="stylesheet" href="./src/main.css">
+    <link rel="preload" as="image" href="./images/background_BF.webp" fetchpriority="high">
+    <link rel="stylesheet" href="./src/main.css?v=20261215b">
 </head>
 
 <body>
@@ -64,7 +65,7 @@
     <main>
         <!-- Hero Section -->
         <section class="hero">
-            <div class="hero-background" style="background-image: url('./images/background_BF.png');"></div>
+            <div class="hero-background" style="background-image: url('./images/background_BF.webp');"></div>
             <div class="hero-content">
                 <span class="section-subtitle" style="color: var(--color-secondary);">
                     <span data-de="Willkommen im Schwarzwald">Willkommen im Schwarzwald</span>
@@ -77,7 +78,7 @@
                 <p
                     data-en="Your exclusive getaway on the Kapellenberg – where the Black Forest is at its most beautiful.">
                     Your exclusive getaway on the Kapellenberg – where the Black Forest is at its most beautiful.</p>
-                <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+                <div class="hero-actions">
                     <a href="#about" class="btn">
                         <span data-de="Die Wohnung entdecken">Die Wohnung entdecken</span>
                         <span data-en="Discover the Apartment">Discover the Apartment</span>
@@ -185,12 +186,12 @@
                     <div class="about-images-col" style="display: flex; flex-direction: column; gap: 30px;">
                         <div class="about-image reveal"
                             style="border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-lg);">
-                            <img src="./images/k-20240224_151605.jpg"
-                                alt="Ferienwohnung am Kapellenberg - Moderne Küche"
+                            <img loading="lazy" decoding="async" src="./images/k-20240224_151605.webp"
+                                alt="Ferienwohnung am Kapellenberg - Moderne Küche" width="1600" height="1200"
                                 style="width: 100%; height: auto; display: block;">
                         </div>
                         <div class="gallery-item reveal" style="height: 350px;">
-                            <img src="./images/k-20240224_151222.jpg" alt="Gemütliches Schlafzimmer">
+                            <img loading="lazy" decoding="async" src="./images/k-20240224_151222.webp" alt="Gemütliches Schlafzimmer">
                         </div>
                     </div>
                 </div>
@@ -215,6 +216,7 @@
                         <span><i class="key-swatch key-stone"></i><span data-de="Flur & Bad">Flur & Bad</span><span data-en="Corridor & bath">Corridor & bath</span></span>
                         <span class="outside-item"><i class="key-swatch key-outside"></i><span data-de="Diele – außerhalb der Wohnung">Diele – außerhalb der Wohnung</span><span data-en="Hall – outside the apartment">Hall – outside the apartment</span></span>
                     </div>
+                    <p class="floorplan-hint"><span data-de="Zum Verschieben wischen">← Zum Verschieben wischen →</span><span data-en="Swipe to move">← Swipe to move →</span></p>
                     <div class="floorplan-frame">
                         <svg class="floorplan-svg" viewBox="0 0 900 705" role="img" aria-labelledby="floorplan-title floorplan-desc">
                             <title id="floorplan-title">Grundriss der Ferienwohnung am Kapellenberg mit angrenzender Diele</title>
@@ -317,7 +319,7 @@
         <section id="packages"
             style="background-color: var(--color-primary); color: var(--color-white); position: relative; overflow: hidden;">
             <div
-                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('./images/background_BF.png') center/cover; opacity: 0.1; z-index: 1;">
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('./images/background_BF.webp') center/cover; opacity: 0.1; z-index: 1;">
             </div>
             <div class="container" style="position: relative; z-index: 2;">
                 <span class="section-subtitle" style="color: var(--color-secondary);">
@@ -480,16 +482,23 @@
                             </p>
                             <hr style="margin: 30px 0; border: 0; border-top: 1px solid rgba(0,0,0,0.05);">
                             <ul style="list-style: none; padding: 0; font-size: 1rem;">
-                                <li
-                                    style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                                <!-- Kurtaxe: 2,20 € bis 31.12.2026, 2,50 € ab 01.01.2027.
+                                     main.js blendet abgelaufene [data-valid-until]-Elemente automatisch aus. -->
+                                <li class="price-row" data-valid-until="2027-01-01">
                                     <span style="color: var(--color-text-muted);">
                                         <span data-de="Kurtaxe (p.P./Tag)">Kurtaxe (p.P./Tag)</span>
                                         <span data-en="Visitor's tax (p.p./day)">Visitor's tax (p.p./day)</span>
                                     </span>
-                                    <span style="font-weight: 600; color: var(--color-primary);">2,20 €</span>
+                                    <span class="price-value">2,20 €</span>
                                 </li>
-                                <li
-                                    style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                                <li class="price-row">
+                                    <span style="color: var(--color-text-muted);">
+                                        <span data-de="Kurtaxe ab 01.01.2027 (p.P./Tag)">Kurtaxe <span data-valid-until="2027-01-01">ab 01.01.2027 </span>(p.P./Tag)</span>
+                                        <span data-en="Visitor's tax from 1 Jan 2027 (p.p./day)">Visitor's tax <span data-valid-until="2027-01-01">from 1 Jan 2027 </span>(p.p./day)</span>
+                                    </span>
+                                    <span class="price-value">2,50 €</span>
+                                </li>
+                                <li class="price-row">
                                     <span style="color: var(--color-text-muted);">
                                         <span data-de="Endreinigung">Endreinigung</span>
                                         <span data-en="Final cleaning">Final cleaning</span>
@@ -499,8 +508,7 @@
                                         <span data-en="Included">Included</span>
                                     </span>
                                 </li>
-                                <li
-                                    style="margin-bottom: 0; display: flex; justify-content: space-between; align-items: center;">
+                                <li class="price-row">
                                     <span style="color: var(--color-text-muted);">
                                         <span data-de="KONUS-Gästekarte">KONUS-Gästekarte</span>
                                         <span data-en="KONUS Guest Card">KONUS Guest Card</span>
@@ -587,21 +595,21 @@
                     <span data-en="Impressions from Kapellenberg">Impressions from Kapellenberg</span>
                 </h2>
                 <div class="gallery-grid reveal" style="margin-top: 50px;">
-                    <div class="gallery-item large"><img src="./images/k-20240224_151152.jpg"
+                    <div class="gallery-item large"><img loading="lazy" decoding="async" src="./images/k-20240224_151152.webp"
                             alt="Aussicht vom Kapellenberg"></div>
-                    <div class="gallery-item"><img src="./images/terasse.jpg" alt="Terrasse"></div>
-                    <div class="gallery-item"><img src="./images/20240224_152729.jpg" alt="Impression 1"></div>
+                    <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/terasse.jpg" alt="Terrasse"></div>
+                    <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/20240224_152729.webp" alt="Impression 1"></div>
 
-                    <div class="gallery-item"><img src="./images/k-20240224_151605.jpg"
+                    <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/k-20240224_151605.webp"
                             alt="Moderne, voll ausgestattete Küche"></div>
-                    <div class="gallery-item"><img src="./images/k-20240224_152159.jpg" alt="Essbereich"></div>
-                    <div class="gallery-item wide"><img src="./images/k-20240224_151206.jpg"
+                    <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/k-20240224_152159.webp" alt="Essbereich"></div>
+                    <div class="gallery-item wide"><img loading="lazy" decoding="async" src="./images/k-20240224_151206.webp"
                             alt="Sonnige Terrasse">
                     </div>
-                    <div class="gallery-item large"><img src="./images/kirche.JPG" alt="Kirche"></div>
-                    <div class="gallery-item"><img src="./images/k-20240224_152648.jpg"
+                    <div class="gallery-item large"><img loading="lazy" decoding="async" src="./images/kirche.webp" alt="Kirche"></div>
+                    <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/k-20240224_152648.webp"
                             alt="Gepflegtes Badezimmer"></div>
-                    <div class="gallery-item"><img src="./images/20240224_152446.jpg" alt="Impression 2"></div>
+                    <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/20240224_152446.webp" alt="Impression 2"></div>
                 </div>
             </div>
         </section>
@@ -670,7 +678,7 @@
                                     <span data-de="Telefon">Telefon</span>
                                     <span data-en="Phone">Phone</span>
                                 </p>
-                                <p style="font-size: 1.1rem; font-weight: 500;">+49 (0)7806 910504</p>
+                                <p style="font-size: 1.1rem; font-weight: 500;"><a class="contact-link" href="tel:+497806910504">+49 (0)7806 910504</a></p>
                             </div>
                         </div>
                         <div
@@ -682,7 +690,7 @@
                                     <span data-de="Mobil">Mobil</span>
                                     <span data-en="Mobile">Mobile</span>
                                 </p>
-                                <p style="font-size: 1.1rem; font-weight: 500;">+49 (0)170 3013777</p>
+                                <p style="font-size: 1.1rem; font-weight: 500;"><a class="contact-link" href="tel:+491703013777">+49 (0)170 3013777</a></p>
                             </div>
                         </div>
                         <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 40px;">
@@ -693,8 +701,7 @@
                                     <span data-de="E-Mail">E-Mail</span>
                                     <span data-en="Email">Email</span>
                                 </p>
-                                <p style="font-size: 1.1rem; font-weight: 500;">info@ferienwohnung-am-kapellenberg.de
-                                </p>
+                                <p style="font-size: 1.1rem; font-weight: 500;"><a class="contact-link" href="mailto:info@ferienwohnung-am-kapellenberg.de">info@ferienwohnung-am-kapellenberg.de</a></p>
                             </div>
                         </div>
                         <div style="display: grid; gap: 12px;">
@@ -801,7 +808,7 @@
         </div>
     </footer>
 
-    <script src="./src/main.js" type="module"></script>
+    <script src="./src/main.js?v=20261215b" type="module"></script>
 </body>
 
 </html>

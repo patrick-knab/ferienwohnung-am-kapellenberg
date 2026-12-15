@@ -37,6 +37,45 @@ window.addEventListener('scroll', () => {
   } else {
     header.classList.remove('scrolled');
   }
+}, { passive: true });
+
+// Menu button for tablets and phones (shown by CSS up to 1200px wide).
+const headerNav = header?.querySelector('nav');
+if (headerNav) {
+  headerNav.id = headerNav.id || 'site-nav';
+  const navToggle = document.createElement('button');
+  navToggle.type = 'button';
+  navToggle.className = 'nav-toggle';
+  navToggle.setAttribute('aria-controls', headerNav.id);
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-label', 'Menü / Menu');
+  navToggle.innerHTML = `
+    <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+  header.appendChild(navToggle);
+
+  const setNavOpen = (open) => {
+    header.classList.toggle('nav-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  };
+  navToggle.addEventListener('click', () => setNavOpen(!header.classList.contains('nav-open')));
+  headerNav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setNavOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target)) setNavOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setNavOpen(false);
+  });
+  window.matchMedia('(min-width: 1201px)').addEventListener('change', () => setNavOpen(false));
+}
+
+// Time-limited content: anything marked data-valid-until="YYYY-MM-DD" disappears from that day on
+// (e.g. the old visitor's tax rate once the new one applies).
+document.querySelectorAll('[data-valid-until]').forEach((element) => {
+  const [year, month, day] = element.dataset.validUntil.split('-').map(Number);
+  if (new Date() >= new Date(year, month - 1, day)) element.remove();
 });
 
 // Advanced Reveal Animations with Staggering
@@ -53,7 +92,8 @@ const revealObserver = new IntersectionObserver((entries) => {
     }
   });
 }, {
-  threshold: 0.15,
+  // A low threshold so very tall blocks (e.g. the gallery on a phone) are still revealed.
+  threshold: 0.02,
   rootMargin: '0px 0px -50px 0px'
 });
 
@@ -134,11 +174,15 @@ if (galleryItems.length > 0) {
     });
   });
 
-  lightbox.addEventListener('click', () => {
+  const closeLightbox = () => {
     lightboxImg.style.transform = 'scale(0.9)';
     setTimeout(() => {
       lightbox.style.display = 'none';
     }, 300);
+  };
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox();
   });
 }
 
