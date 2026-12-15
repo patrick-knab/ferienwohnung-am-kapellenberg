@@ -399,58 +399,67 @@ section {
 .floorplan-key > span[data-en] { display: none; }
 body.lang-en .floorplan-key > span[data-en] { display: inline-flex; }
 .key-swatch { width: 15px; height: 15px; display: inline-block; border-radius: 3px; border: 1px solid rgba(18,33,24,.22); }
-.key-oak { background: #d6d3ce; }
-.key-kitchen { background: #d5b58f; }
-.key-stone { background: #d8d4ca; }
+.key-oak { background: #E2E7DF; }
+.key-kitchen { background: #F0E6D2; }
+.key-stone { background: #ECEAE4; }
 .floorplan-key .outside-item { color: var(--color-text-muted); }
-.key-outside { background: #f3f1ed; border-style: dashed; }
+.key-outside { background: repeating-linear-gradient(45deg, #FAF8F4 0 3px, #E4DED2 3px 5px); border-style: dashed; }
 
-.floorplan-frame { padding: 18px; background: #eeeae3; }
+.floorplan-frame { padding: 22px; background: #F7F4EE; }
+/* Note under the plan for spaces on another floor (the shared balcony). */
+.floorplan-extra { display: flex; align-items: center; gap: 22px; padding: 22px 26px; border-top: 1px solid rgba(18, 33, 24, 0.1); background: #fff; }
+.floorplan-extra img { flex: none; width: 108px; height: 108px; object-fit: cover; border-radius: var(--border-radius); }
+.floorplan-extra-label { margin: 0 0 6px; color: var(--color-secondary-text); font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.floorplan-extra h3 { margin: 0 0 6px; font-size: 1.3rem; }
+.floorplan-extra-text { margin: 0; max-width: 60ch; color: var(--color-text-muted); font-size: .95rem; line-height: 1.55; }
 /* Capped to the viewport so the whole plan fits on one laptop screen. */
 .floorplan-svg { display: block; width: 100%; height: auto; max-height: min(700px, calc(100vh - 200px)); }
-.floorplan-hint { display: none; }
-.floorplan-svg .floor { stroke: none; }
-.floorplan-svg .hall-floor { fill: #f3f1ed; }
-.floorplan-svg .bath-floor { fill: #e0ded9; }
-.floorplan-svg .corridor-floor { fill: #ece9e2; }
-.floorplan-svg .bedroom-floor { fill: #d6d3ce; }
-.floorplan-svg .kitchen-floor { fill: #d5b58f; }
-.floorplan-svg .plan-walls { fill: none; stroke: #26332d; stroke-width: 12; stroke-linejoin: miter; stroke-linecap: butt; }
-.floorplan-svg .plan-windows { fill: none; stroke: #d8f0f1; stroke-width: 8; stroke-linecap: butt; }
-.floorplan-svg .plan-doors { fill: none; stroke: #806d5c; stroke-width: 2.5; }
-.floorplan-svg .interior-stairs { fill: none; stroke: #738078; stroke-width: 1.8; }
-.floorplan-svg .interior-stairs .stair-rail { stroke: #55675d; stroke-width: 3; }
-.floorplan-svg .plan-furniture { stroke: #7d6b59; stroke-width: 1.8; }
-.floorplan-svg .bed-headboard { fill: #f2efe8; }
-.floorplan-svg .bed-frame { fill: #b58a5b; }
-.floorplan-svg .bed { fill: #f8f7f2; }
-.floorplan-svg .pillow { fill: #fffdfa; }
-.floorplan-svg .duvet { fill: #68666a; stroke: none; }
-.floorplan-svg .bedside { fill: #a9845f; }
-.floorplan-svg .armchair { fill: #e7dfd0; }
-.floorplan-svg .side-table { fill: #b9c7c3; }
-.floorplan-svg .sideboard { fill: #f5f1e9; }
-.floorplan-svg .kitchen-backsplash { fill: #322a29; stroke: none; }
-.floorplan-svg .kitchen-counter { fill: #9a6842; }
-.floorplan-svg .cabinet-seams { fill: none; stroke: #684b38; stroke-width: 2; }
-.floorplan-svg .tall-cabinet { fill: #f6f3eb; }
-.floorplan-svg .hob { fill: #343838; stroke: #c7c7c2; stroke-width: 1; }
-.floorplan-svg .sink { fill: #c2cbca; }
-.floorplan-svg .oven { fill: #41484a; }
-.floorplan-svg .dining-table { fill: #dbe7e1; }
-.floorplan-svg .chair { fill: #464443; }
-.floorplan-svg .shower { fill: #edf3f3; }
-.floorplan-svg .shower-lines { fill: none; stroke: #afc4c3; stroke-width: 1.5; }
-.floorplan-svg .vanity, .floorplan-svg .toilet, .floorplan-svg .washing-machine { fill: #f7f6f2; }
-.floorplan-svg .basin, .floorplan-svg .machine-door { fill: #c6d4d4; }
-.floorplan-svg .room-labels { fill: #31423a; font-family: var(--font-body); font-size: 13px; font-weight: 800; letter-spacing: 1.35px; }
-.floorplan-svg .room-labels .corridor-label { font-size: 10px; letter-spacing: .5px; }
-.floorplan-svg .room-labels .bath-label { font-size: 10px; letter-spacing: .5px; }
-.floorplan-svg .room-labels .outside-label { font-size: 10px; letter-spacing: .8px; fill: #6f7972; }
-.floorplan-svg .room-labels .area { font-size: 10px; font-weight: 600; letter-spacing: .5px; }
-.floorplan-svg .dimensions { fill: none; stroke: #758078; stroke-width: 1.5; font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: .8px; }
-.floorplan-svg .dimensions text { fill: #536158; stroke: none; }
+/* Floors: sage carpet, warm sand kitchen, light stone and tiles; the hall outside the apartment is hatched. */
+.floorplan-svg .fp-floor-living { fill: #E2E7DF; }
+.floorplan-svg .fp-floor-kitchen { fill: #F0E6D2; }
+.floorplan-svg .fp-floor-corridor { fill: #ECEAE4; }
+.floorplan-svg .fp-floor-bath { fill: url(#fp-tiles); }
+.floorplan-svg .fp-floor-hall { fill: url(#fp-hatch); }
+.floorplan-svg .fp-walls { fill: none; stroke: #122118; stroke-width: 12; stroke-linejoin: miter; stroke-linecap: butt; }
+.floorplan-svg .fp-walls-outside { fill: none; stroke: #A9B0AA; stroke-width: 5; stroke-linejoin: miter; }
+.floorplan-svg .fp-windows rect { fill: #F4F9F8; stroke: #122118; stroke-width: 1.5; }
+.floorplan-svg .fp-windows path { fill: none; stroke: #122118; stroke-width: 1; }
+.floorplan-svg .fp-door-leaf { fill: none; stroke: #122118; stroke-width: 2.6; stroke-linecap: round; }
+.floorplan-svg .fp-door-swing { fill: none; stroke: #836B2F; stroke-width: 1.1; stroke-dasharray: 3 3.5; }
+.floorplan-svg .fp-stairs { fill: none; stroke: #B4BAB5; stroke-width: 1.4; }
+.floorplan-svg .fp-stairs-body { fill: #FDFCFA; }
+.floorplan-svg .fp-stairs-rail { stroke-width: 2.6; }
+.floorplan-svg .fp-furniture { stroke: rgba(18, 33, 24, 0.5); stroke-width: 1.2; }
+.floorplan-svg .fp-white { fill: #fff; }
+.floorplan-svg .fp-cream { fill: #FCFAF5; }
+.floorplan-svg .fp-cream-dark { fill: #EFE8D9; }
+.floorplan-svg .fp-oak { fill: #D8C08F; }
+.floorplan-svg .fp-walnut { fill: #8A6A4B; }
+.floorplan-svg .fp-textile { fill: #A8A29B; stroke: none; }
+.floorplan-svg .fp-throw { fill: #DDD2BE; stroke: none; }
+.floorplan-svg .fp-lamp { fill: #F7E9BF; stroke: #CBB682; }
+.floorplan-svg .fp-glass { fill: #DCEBE5; fill-opacity: .92; stroke: #fff; stroke-width: 2.5; }
+.floorplan-svg .fp-glass-edge { fill: none; stroke: rgba(18, 33, 24, 0.35); stroke-width: 1; }
+.floorplan-svg .fp-chair { fill: #4B423D; stroke: none; }
+.floorplan-svg .fp-hob { fill: #2B2F2D; stroke: none; }
+.floorplan-svg .fp-ring { fill: none; stroke: #9AA19D; stroke-width: 1; }
+.floorplan-svg .fp-steel { fill: #CBD3D1; }
+.floorplan-svg .fp-basin { fill: #AEB9B7; stroke: none; }
+.floorplan-svg .fp-detail { fill: none; stroke: rgba(18, 33, 24, 0.3); stroke-width: 1; }
+.floorplan-svg .fp-shower-glass { fill: none; stroke: #86AAA4; stroke-width: 2.4; }
+/* Labels: room names in the heading serif, areas and notes in small spaced caps like the section labels. */
+.floorplan-svg .fp-name { font-family: var(--font-heading); font-size: 20px; fill: #122118; }
+.floorplan-svg .fp-name-sm { font-size: 17px; }
+.floorplan-svg .fp-outside { font-style: italic; fill: #6E7871; }
+.floorplan-svg .fp-area { font-family: var(--font-body); font-size: 11.5px; font-style: normal; font-weight: 600; letter-spacing: 1px; fill: #55635A; }
+.floorplan-svg .fp-note { font-family: var(--font-body); font-size: 9.5px; font-style: normal; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; fill: #6E7871; }
+.floorplan-svg .fp-entrance { fill: #836B2F; }
+.floorplan-svg .fp-entrance-arrow { fill: none; stroke: #836B2F; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.floorplan-svg .fp-dimensions path { fill: none; stroke: #836B2F; stroke-width: 1.2; }
+.floorplan-svg .fp-dimensions text { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 1px; fill: #55635A; }
 .floorplan-svg text[data-en] { display: none; }
+/* The bath label has a short form for phones, where the long one would run into the door. */
+@media (min-width: 769px) { .floorplan-svg .fp-narrow { display: none !important; } }
 body.lang-en .floorplan-svg text[data-de] { display: none; }
 body.lang-en .floorplan-svg text[data-en] { display: inline; }
 
@@ -927,25 +936,21 @@ footer {
 
   .floorplan-section .section-title { margin-bottom: 30px; }
 
-  .floorplan-frame { padding: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .floorplan-svg { min-width: 620px; max-height: none; }
-  .floorplan-hint {
-    display: block;
-    margin: 0;
-    padding: 8px 18px;
-    text-align: center;
-    font-size: .68rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    background: #fffdf9;
-    border-bottom: 1px solid rgba(18, 33, 24, 0.1);
-  }
+  /* The whole plan fits the phone screen; labels grow so they stay readable at that size. */
+  .floorplan-section .container { padding-left: 10px; padding-right: 10px; }
+  .floorplan-frame { padding: 4px; }
+  .floorplan-extra { align-items: flex-start; gap: 14px; padding: 16px; }
+  .floorplan-extra img { width: 76px; height: 76px; border-radius: 12px; }
+  .floorplan-extra h3 { font-size: 1.12rem; }
+  .floorplan-extra-text { font-size: .9rem; }
+  .floorplan-svg { max-height: none; }
   .floorplan-key { padding: 15px 18px; gap: 10px 18px; font-size: .68rem; }
-  .floorplan-svg .room-labels { font-size: 11px; letter-spacing: .8px; }
-  .floorplan-svg .room-labels .area { font-size: 9px; }
-  .floorplan-svg .terrace-label { font-size: 10px; letter-spacing: 1.2px; }
+  .floorplan-svg .fp-name { font-size: 27px; }
+  .floorplan-svg .fp-name-sm { font-size: 24px; }
+  .floorplan-svg .fp-area { font-size: 20px; letter-spacing: 0; }
+  .floorplan-svg .fp-note { font-size: 18px; letter-spacing: .3px; }
+  .floorplan-svg .fp-dimensions text { font-size: 20px; letter-spacing: 0; }
+  .floorplan-svg .fp-wide { display: none !important; }
 }
 
 /* Short nav labels are no longer needed: small screens use the menu button. */

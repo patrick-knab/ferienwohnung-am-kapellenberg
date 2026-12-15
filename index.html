@@ -27,7 +27,7 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <meta name="theme-color" content="#122118">
-    <link rel="stylesheet" href="./src/main.css?v=20261215d">
+    <link rel="stylesheet" href="./src/main.css?v=20261216e">
     <!-- Angaben für Suchmaschinen. Bei Preis- oder Kontaktänderungen bitte hier mit anpassen. -->
     <script type="application/ld+json">
     {
@@ -289,100 +289,136 @@
                         <span><i class="key-swatch key-stone"></i><span data-de="Flur & Bad">Flur & Bad</span><span data-en="Corridor & bath">Corridor & bath</span></span>
                         <span class="outside-item"><i class="key-swatch key-outside"></i><span data-de="Diele – außerhalb der Wohnung">Diele – außerhalb der Wohnung</span><span data-en="Hall – outside the apartment">Hall – outside the apartment</span></span>
                     </div>
-                    <p class="floorplan-hint"><span data-de="Zum Verschieben wischen">← Zum Verschieben wischen →</span><span data-en="Swipe to move">← Swipe to move →</span></p>
                     <div class="floorplan-frame">
-                        <svg class="floorplan-svg" viewBox="0 0 900 705" role="img" aria-labelledby="floorplan-title floorplan-desc">
+                        <svg class="floorplan-svg" viewBox="78 86 724 614" role="img" aria-labelledby="floorplan-title floorplan-desc">
                             <title id="floorplan-title">Grundriss der Ferienwohnung am Kapellenberg mit angrenzender Diele</title>
-                            <desc id="floorplan-desc">Die Diele mit innenliegender Treppe links liegt außerhalb der Ferienwohnung. Der Flur verbindet Bad und Küche; der Wohn- und Schlafraum liegt unten links.</desc>
+                            <desc id="floorplan-desc">Die Diele mit innenliegender Treppe links liegt außerhalb der Ferienwohnung; von dort führt der Eingang in den Flur. Der Flur verbindet Bad mit WC und die Küche mit Essplatz. Von der Küche gelangt man in den Wohn- und Schlafraum unten links mit Doppelbett, Kleiderschrank und Sitzecke am Fenster.</desc>
+                            <defs>
+                                <pattern id="fp-tiles" width="17" height="17" patternUnits="userSpaceOnUse"><rect width="17" height="17" fill="#E7ECE9"/><path d="M17 0H0V17" fill="none" stroke="#fff" stroke-width="1.3"/></pattern>
+                                <pattern id="fp-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#FAF8F4"/><path d="M0 0V9" stroke="#E9E4DA" stroke-width="2.4"/></pattern>
+                                <filter id="fp-shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#122118" flood-opacity=".2"/></filter>
+                            </defs>
 
-                            <!-- Raumanordnung und Türöffnungen nach dem vorliegenden Bestandsplan. -->
-                            <rect class="floor hall-floor" x="100" y="170" width="400" height="160"/>
-                            <rect class="floor corridor-floor" x="500" y="240" width="280" height="90"/>
-                            <rect class="floor bath-floor" x="565" y="105" width="215" height="135"/>
-                            <rect class="floor bedroom-floor" x="100" y="330" width="390" height="300"/>
-                            <rect class="floor kitchen-floor" x="500" y="330" width="280" height="300"/>
+                            <!-- Raumgeometrie unverändert nach dem Bestandsplan (schematisch, nicht maßstäblich). -->
+                            <rect class="fp-floor-hall" x="100" y="170" width="400" height="160"/>
+                            <rect class="fp-floor-corridor" x="500" y="240" width="280" height="90"/>
+                            <rect class="fp-floor-bath" x="565" y="105" width="215" height="135"/>
+                            <rect class="fp-floor-living" x="100" y="330" width="395" height="300"/>
+                            <rect class="fp-floor-kitchen" x="495" y="330" width="285" height="300"/>
 
-                            <g class="plan-walls">
-                                <path d="M100 630V170H500V240H565V105H780V630H100"/>
-                                <path d="M100 330H490"/>
-                                <path d="M495 330V342M495 412V630"/>
+                            <!-- Diele mit Innentreppe: gehört nicht zur Wohnung, deshalb zurückhaltend gezeichnet. -->
+                            <g class="fp-stairs">
+                                <path class="fp-stairs-body" d="M114 183h300v72H114z"/>
+                                <path d="M140 184v70M166 184v70M192 184v70M218 184v70M244 184v70M270 184v70M296 184v70M322 184v70M348 184v70M374 184v70"/>
+                                <path class="fp-stairs-rail" d="M114 265h300"/>
+                            </g>
+                            <path class="fp-walls-outside" d="M100 330V170H500V240"/>
+
+                            <g class="fp-furniture" filter="url(#fp-shadow)">
+                                <!-- Wohnen & Schlafen: Möblierung nach den Wohnungsfotos. -->
+                                <rect class="fp-cream" x="107" y="404" width="11" height="178" rx="3"/>
+                                <rect class="fp-oak" x="118" y="408" width="166" height="170" rx="4"/>
+                                <rect class="fp-white" x="123" y="413" width="156" height="78" rx="3"/>
+                                <rect class="fp-white" x="123" y="495" width="156" height="78" rx="3"/>
+                                <rect class="fp-white" x="128" y="421" width="34" height="62" rx="7"/>
+                                <rect class="fp-white" x="128" y="503" width="34" height="62" rx="7"/>
+                                <rect class="fp-textile" x="168" y="417" width="107" height="70" rx="3"/>
+                                <rect class="fp-textile" x="168" y="499" width="107" height="70" rx="3"/>
+                                <rect class="fp-throw" x="226" y="430" width="30" height="44" rx="4"/>
+                                <rect class="fp-throw" x="226" y="512" width="30" height="44" rx="4"/>
+                                <rect class="fp-oak" x="107" y="366" width="34" height="36" rx="2"/>
+                                <rect class="fp-oak" x="107" y="584" width="34" height="34" rx="2"/>
+                                <circle class="fp-lamp" cx="124" cy="384" r="7"/>
+                                <circle class="fp-lamp" cx="124" cy="601" r="7"/>
+                                <!-- Sideboard und Kleiderschrank an der Wand zur Diele. -->
+                                <rect class="fp-oak" x="318" y="337" width="74" height="34" rx="2"/>
+                                <rect class="fp-oak" x="402" y="337" width="85" height="52" rx="2"/>
+                                <rect class="fp-cream" x="405" y="340" width="79" height="46" rx="1"/>
+                                <path class="fp-detail" d="M444.5 340v46"/>
+                                <!-- Sitzecke am Fenster: zwei Sessel und Glastisch. -->
+                                <g transform="translate(459 540) rotate(180)"><rect class="fp-cream" x="-27" y="-28" width="54" height="56" rx="16"/><path class="fp-cream-dark" d="M-27 -20a8 8 0 0 1 8-8h5v56h-5a8 8 0 0 1-8-8z"/><rect class="fp-throw" x="-9" y="-13" width="17" height="26" rx="6"/></g>
+                                <g transform="translate(362 577) rotate(-32)"><rect class="fp-cream" x="-27" y="-28" width="54" height="56" rx="16"/><path class="fp-cream-dark" d="M-27 -20a8 8 0 0 1 8-8h5v56h-5a8 8 0 0 1-8-8z"/><rect class="fp-throw" x="-9" y="-13" width="17" height="26" rx="6"/></g>
+                                <ellipse class="fp-glass" cx="432" cy="592" rx="31" ry="20"/>
+                                <ellipse class="fp-glass-edge" cx="432" cy="592" rx="33" ry="22"/>
+
+                                <!-- Küche: Hochschrank, Arbeitsplatte mit Kochfeld und Spüle an der rechten Wand. -->
+                                <rect class="fp-walnut" x="726" y="389" width="48" height="210" rx="2"/>
+                                <rect class="fp-cream" x="726" y="337" width="48" height="52" rx="2"/>
+                                <rect class="fp-hob" x="734" y="440" width="34" height="44" rx="3"/>
+                                <circle class="fp-ring" cx="744" cy="452" r="5.5"/><circle class="fp-ring" cx="758" cy="452" r="5.5"/>
+                                <circle class="fp-ring" cx="744" cy="472" r="5.5"/><circle class="fp-ring" cx="758" cy="472" r="5.5"/>
+                                <rect class="fp-steel" x="734" y="510" width="34" height="66" rx="3"/>
+                                <rect class="fp-basin" x="738" y="544" width="26" height="28" rx="6"/>
+                                <path class="fp-detail" d="M739 517h24M739 523h24M739 529h24M739 535h24"/>
+                                <!-- Runder Glastisch mit vier Stühlen am Fenster. -->
+                                <rect class="fp-chair" x="-15" y="-13" width="30" height="26" rx="7" transform="translate(628 560) rotate(45) translate(0 -52)"/><rect class="fp-chair" x="-15" y="-13" width="30" height="26" rx="7" transform="translate(628 560) rotate(135) translate(0 -52)"/><rect class="fp-chair" x="-15" y="-13" width="30" height="26" rx="7" transform="translate(628 560) rotate(225) translate(0 -52)"/><rect class="fp-chair" x="-15" y="-13" width="30" height="26" rx="7" transform="translate(628 560) rotate(315) translate(0 -52)"/>
+                                <circle class="fp-glass" cx="628" cy="560" r="38"/>
+                                <circle class="fp-glass-edge" cx="628" cy="560" r="40"/>
+
+                                <!-- Bad: WC, Waschtisch und Eckdusche an der oberen Wand, schmaler Schrank rechts. -->
+                                <rect class="fp-white" x="580" y="112" width="30" height="13" rx="2"/>
+                                <ellipse class="fp-white" cx="595" cy="143" rx="12" ry="17"/>
+                                <rect class="fp-oak" x="650" y="112" width="54" height="30" rx="2"/>
+                                <ellipse class="fp-white" cx="677" cy="128" rx="18" ry="10"/>
+                                <rect class="fp-white" x="712" y="112" width="62" height="60" rx="2"/>
+                                <path class="fp-detail" d="M712 112l62 60M774 112l-62 60"/>
+                                <path class="fp-shower-glass" d="M712 112v60h62"/>
+                                <rect class="fp-oak" x="750" y="182" width="24" height="30" rx="2"/>
+                            </g>
+
+                            <g class="fp-walls">
+                                <path d="M500 315V330H100V630H780V105H565V240H500V255"/>
+                                <path d="M495 330V398M495 468V630"/>
                                 <path d="M500 330H600M680 330H780"/>
-                                <path d="M500 240V255M500 315V330"/>
-                                <path d="M565 105V240"/>
                                 <path d="M565 240H585M655 240H780"/>
                             </g>
-                            <g class="plan-windows">
+                            <g class="fp-windows">
+                                <rect x="184" y="624" width="112" height="12"/><rect x="342" y="624" width="105" height="12"/><rect x="636" y="624" width="112" height="12"/>
                                 <path d="M184 630h112M342 630h105M636 630h112"/>
                             </g>
-                            <g class="plan-doors">
-                                <!-- Diele zum Flur -->
-                                <path d="M500 255h60M500 315a60 60 0 0 0 60-60"/>
+                            <g class="fp-doors">
+                                <!-- Eingang: Diele zum Flur -->
+                                <path class="fp-door-swing" d="M500 315a60 60 0 0 0 60-60"/><path class="fp-door-leaf" d="M500 255h60"/>
                                 <!-- Flur zur Küche -->
-                                <path d="M680 330v80M600 330a80 80 0 0 0 80 80"/>
-                                <!-- Küche zum Wohn- und Schlafraum -->
-                                <path d="M495 342h-70M495 412a70 70 0 0 1-70-70"/>
+                                <path class="fp-door-swing" d="M600 330a80 80 0 0 0 80 80"/><path class="fp-door-leaf" d="M680 330v80"/>
+                                <!-- Küche zum Wohn- und Schlafraum: öffnet in die Küche, direkt neben dem Kleiderschrank (lt. Fotos). -->
+                                <path class="fp-door-swing" d="M495 398a70 70 0 0 1 70 70"/><path class="fp-door-leaf" d="M495 468h70"/>
                                 <!-- Bad-Tür öffnet links im Raum nach innen, ohne die Dusche zu berühren. -->
-                                <path d="M655 240v-70M585 240a70 70 0 0 1 70-70"/>
+                                <path class="fp-door-swing" d="M585 240a70 70 0 0 1 70-70"/><path class="fp-door-leaf" d="M655 240v-70"/>
                             </g>
 
-                            <!-- Innentreppe in der Diele; keine Außentreppe. -->
-                            <g class="interior-stairs">
-                                <path d="M114 183h300v72H114z"/>
-                                <path d="M140 184v70M166 184v70M192 184v70M218 184v70M244 184v70M270 184v70M296 184v70M322 184v70M348 184v70M374 184v70"/>
-                                <path class="stair-rail" d="M114 265h300"/>
+                            <g class="fp-labels">
+                                <text class="fp-name" x="388" y="430" text-anchor="middle" data-de="Wohnen &amp; Schlafen, 17,32 m²"><tspan x="388">Wohnen &amp;</tspan><tspan x="388" dy="1.1em">Schlafen</tspan><tspan class="fp-area" x="388" dy="1.55em">17,32 m²</tspan></text>
+                                <text class="fp-name" x="388" y="430" text-anchor="middle" data-en="Living &amp; Sleeping, 17.32 m²"><tspan x="388">Living &amp;</tspan><tspan x="388" dy="1.1em">Sleeping</tspan><tspan class="fp-area" x="388" dy="1.55em">17.32 m²</tspan></text>
+                                <text class="fp-name" x="642" y="436" text-anchor="middle" data-de="Küche &amp; Essen, 14,97 m²"><tspan x="642">Küche &amp;</tspan><tspan x="642" dy="1.1em">Essen</tspan><tspan class="fp-area" x="642" dy="1.55em">14,97 m²</tspan></text>
+                                <text class="fp-name" x="642" y="436" text-anchor="middle" data-en="Kitchen &amp; Dining, 14.97 m²"><tspan x="642">Kitchen &amp;</tspan><tspan x="642" dy="1.1em">Dining</tspan><tspan class="fp-area" x="642" dy="1.55em">14.97 m²</tspan></text>
+                                <text class="fp-name fp-name-sm fp-wide" x="703" y="202" text-anchor="middle" data-de="Bad &amp; WC, 4,58 m²"><tspan x="703">Bad &amp; WC</tspan><tspan class="fp-area" x="703" dy="1.55em">4,58 m²</tspan></text>
+                                <text class="fp-name fp-name-sm fp-wide" x="703" y="202" text-anchor="middle" data-en="Bath &amp; WC, 4.58 m²"><tspan x="703">Bath &amp; WC</tspan><tspan class="fp-area" x="703" dy="1.55em">4.58 m²</tspan></text>
+                                <text class="fp-name fp-name-sm fp-narrow" x="703" y="199" text-anchor="middle" data-de="Bad, 4,58 m²"><tspan x="703">Bad</tspan><tspan class="fp-area" x="703" dy="1.55em">4,58 m²</tspan></text>
+                                <text class="fp-name fp-name-sm fp-narrow" x="703" y="199" text-anchor="middle" data-en="Bath, 4.58 m²"><tspan x="703">Bath</tspan><tspan class="fp-area" x="703" dy="1.55em">4.58 m²</tspan></text>
+                                <text class="fp-name fp-name-sm" x="672" y="291" text-anchor="middle" data-de="Flur"><tspan x="672">Flur</tspan></text>
+                                <text class="fp-name fp-name-sm" x="672" y="291" text-anchor="middle" data-en="Corridor"><tspan x="672">Corridor</tspan></text>
+                                <text class="fp-name fp-name-sm fp-outside" x="250" y="287" text-anchor="middle" data-de="Diele – außerhalb der Wohnung"><tspan x="250">Diele</tspan><tspan class="fp-note" x="250" dy="1.55em">außerhalb der Wohnung</tspan></text>
+                                <text class="fp-name fp-name-sm fp-outside" x="250" y="287" text-anchor="middle" data-en="Hall – outside the apartment"><tspan x="250">Hall</tspan><tspan class="fp-note" x="250" dy="1.55em">outside the apartment</tspan></text>
+                                <text class="fp-note fp-entrance" x="466" y="289" text-anchor="end" data-de="Eingang">Eingang</text>
+                                <text class="fp-note fp-entrance" x="466" y="289" text-anchor="end" data-en="Entrance">Entrance</text>
+                                <path class="fp-entrance-arrow" d="M472 285h18m-6-5 6 5-6 5"/>
                             </g>
-
-                            <g class="plan-furniture">
-                                <!-- Doppelbett, Nachttische, Sessel und Sideboard aus den Wohnungsfotos. -->
-                                <rect class="bed-headboard" x="107" y="365" width="15" height="202" rx="3"/>
-                                <rect class="bed-frame" x="123" y="369" width="220" height="192" rx="5"/>
-                                <rect class="bed" x="128" y="375" width="210" height="180" rx="3"/>
-                                <rect class="pillow" x="135" y="383" width="35" height="72" rx="5"/>
-                                <rect class="pillow" x="135" y="475" width="35" height="72" rx="5"/>
-                                <rect class="duvet" x="178" y="383" width="153" height="72" rx="3"/>
-                                <rect class="duvet" x="178" y="475" width="153" height="72" rx="3"/>
-                                <rect class="bedside" x="133" y="335" width="42" height="29" rx="2"/>
-                                <rect class="bedside" x="133" y="566" width="42" height="29" rx="2"/>
-                                <path class="armchair" d="M350 538q0-17 17-17h31q17 0 17 17v42h-65z"/>
-                                <rect class="sideboard" x="436" y="505" width="37" height="105" rx="2"/>
-
-                                <!-- Gerade Küchenzeile an der rechten Wand. -->
-                                <rect class="kitchen-backsplash" x="766" y="335" width="8" height="282"/>
-                                <rect class="kitchen-counter" x="700" y="335" width="66" height="282" rx="2"/>
-                                <path class="cabinet-seams" d="M700 384h66M700 478h66M700 539h66M700 587h66"/>
-                                <rect class="tall-cabinet" x="704" y="339" width="58" height="40" rx="2"/>
-                                <circle class="hob" cx="718" cy="422" r="9"/><circle class="hob" cx="743" cy="422" r="9"/>
-                                <circle class="hob" cx="718" cy="449" r="9"/><circle class="hob" cx="743" cy="449" r="9"/>
-                                <rect class="sink" x="715" y="502" width="38" height="29" rx="9"/>
-                                <rect class="oven" x="715" y="547" width="38" height="34" rx="2"/>
-                                <circle class="dining-table" cx="615" cy="488" r="34"/>
-                                <rect class="chair" x="600" y="428" width="30" height="19" rx="3"/>
-                                <rect class="chair" x="600" y="529" width="30" height="19" rx="3"/>
-                                <rect class="chair" x="557" y="473" width="19" height="30" rx="3"/>
-                                <rect class="chair" x="654" y="473" width="19" height="30" rx="3"/>
-
-                                <rect class="shower" x="718" y="120" width="49" height="62" rx="3"/>
-                                <path class="shower-lines" d="M725 127l35 48M760 127l-35 48"/>
-                                <rect class="vanity" x="659" y="121" width="44" height="31" rx="3"/>
-                                <ellipse class="basin" cx="681" cy="136" rx="13" ry="8"/>
-                                <path class="toilet" d="M581 124h25v31q-12 18-25 0z"/>
-                                <rect class="washing-machine" x="728" y="190" width="39" height="43" rx="2"/>
-                                <circle class="machine-door" cx="747" cy="212" r="12"/>
+                            <g class="fp-dimensions">
+                                <path d="M100 662H490M100 655v14M490 655v14M500 662H780M500 655v14M780 655v14"/>
+                                <text x="295" y="685" text-anchor="middle" data-de="5,02 m">5,02 m</text><text x="295" y="685" text-anchor="middle" data-en="5.02 m">5.02 m</text>
+                                <text x="640" y="685" text-anchor="middle" data-de="3,72 m">3,72 m</text><text x="640" y="685" text-anchor="middle" data-en="3.72 m">3.72 m</text>
                             </g>
-
-                            <g class="room-labels">
-                                <text x="443" y="211" text-anchor="middle" data-de="DIELE">DIELE</text><text x="443" y="211" text-anchor="middle" data-en="HALL">HALL</text>
-                                <text class="outside-label" x="300" y="308" text-anchor="middle" data-de="AUSSERHALB DER WOHNUNG">AUSSERHALB DER WOHNUNG</text><text class="outside-label" x="300" y="308" text-anchor="middle" data-en="OUTSIDE THE APARTMENT">OUTSIDE THE APARTMENT</text>
-                                <text class="corridor-label" x="615" y="290" text-anchor="middle" data-de="FLUR">FLUR</text><text class="corridor-label" x="615" y="290" text-anchor="middle" data-en="CORRIDOR">CORRIDOR</text>
-                                <text class="bath-label" x="690" y="198" text-anchor="middle" data-de="BAD + WC">BAD + WC</text><text class="bath-label" x="690" y="198" text-anchor="middle" data-en="BATH + WC">BATH + WC</text>
-                                <text class="area" x="690" y="214" text-anchor="middle">4,58 m²</text>
-                                <text x="300" y="600" text-anchor="middle" data-de="WOHNEN / SCHLAFEN">WOHNEN / SCHLAFEN</text><text x="300" y="600" text-anchor="middle" data-en="LIVING / SLEEPING">LIVING / SLEEPING</text>
-                                <text class="area" x="300" y="618" text-anchor="middle">17,32 m²</text>
-                                <text x="612" y="584" text-anchor="middle" data-de="KÜCHE / ESSEN">KÜCHE / ESSEN</text><text x="612" y="584" text-anchor="middle" data-en="KITCHEN / DINING">KITCHEN / DINING</text>
-                                <text class="area" x="612" y="602" text-anchor="middle">14,97 m²</text>
-                            </g>
-                            <g class="dimensions"><path d="M100 660h390m-390-8v16m390-16v16M500 660h280m-280-8v16m280-16v16"/><text x="295" y="685" text-anchor="middle">5,02 m</text><text x="640" y="685" text-anchor="middle">3,72 m</text></g>
                         </svg>
+                    </div>
+                    <!-- Balkon: liegt auf einer anderen Etage und ist deshalb nicht im Grundriss eingezeichnet. -->
+                    <div class="floorplan-extra">
+                        <img loading="lazy" decoding="async" src="./images/terasse.jpg" width="300" height="400" alt="Balkon mit Holztisch und Korbstühlen, Blick auf die Kirche">
+                        <div>
+                            <p class="floorplan-extra-label"><span data-de="Auf einer anderen Etage">Auf einer anderen Etage</span><span data-en="On another floor">On another floor</span></p>
+                            <h3><span data-de="Balkon zur Mitbenutzung">Balkon zur Mitbenutzung</span><span data-en="Shared balcony">Shared balcony</span></h3>
+                            <p class="floorplan-extra-text"><span data-de="Zusätzlich zur Wohnung können Sie den Balkon des Hauses mitnutzen. Er liegt nicht auf der Ebene der Wohnung und ist deshalb im Grundriss nicht eingezeichnet.">Zusätzlich zur Wohnung können Sie den Balkon des Hauses mitnutzen. Er liegt nicht auf der Ebene der Wohnung und ist deshalb im Grundriss nicht eingezeichnet.</span><span data-en="In addition to the apartment, you are welcome to use the balcony of the house. It is not on the same level as the apartment and is therefore not shown in the floor plan.">In addition to the apartment, you are welcome to use the balcony of the house. It is not on the same level as the apartment and is therefore not shown in the floor plan.</span></p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -670,7 +706,7 @@
                 <div class="gallery-grid reveal" style="margin-top: 50px;">
                     <div class="gallery-item large"><img loading="lazy" decoding="async" src="./images/k-20240224_151152.webp"
                             alt="Aussicht vom Kapellenberg"></div>
-                    <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/terasse.jpg" alt="Terrasse"></div>
+                    <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/terasse.jpg" alt="Balkon zur Mitbenutzung"></div>
                     <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/20240224_152729.webp" alt="Impression 1"></div>
 
                     <div class="gallery-item"><img loading="lazy" decoding="async" src="./images/k-20240224_151605.webp"
@@ -901,7 +937,7 @@
         </div>
     </footer>
 
-    <script src="./src/main.js?v=20261215d" type="module"></script>
+    <script src="./src/main.js?v=20261216e" type="module"></script>
 </body>
 
 </html>
