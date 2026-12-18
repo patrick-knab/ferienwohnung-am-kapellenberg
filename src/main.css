@@ -302,7 +302,15 @@ header.scrolled .nav-links a {
   padding: 0 20px;
 }
 
+/* The h1 wraps the small location line and the slogan; the slogan carries the large type. */
 .hero-content h1 {
+  font: inherit;
+  color: inherit;
+}
+
+.hero-content .hero-title {
+  display: block;
+  font-family: var(--font-heading);
   font-size: clamp(3rem, 10vw, 5rem);
   color: var(--color-white);
   margin-bottom: 24px;
@@ -882,7 +890,7 @@ footer {
     font-size: 1.1rem;
   }
 
-  .hero-content h1 {
+  .hero-content .hero-title {
     font-size: 2.8rem;
     /* Smaller hero title */
   }
@@ -1245,7 +1253,7 @@ footer {
     padding: 90px 0 40px;
   }
 
-  .hero-content h1 {
+  .hero-content .hero-title {
     font-size: clamp(2rem, 7vw, 3rem);
     margin-bottom: 14px;
   }
