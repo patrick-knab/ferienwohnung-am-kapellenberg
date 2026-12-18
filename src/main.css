@@ -414,7 +414,7 @@ body.lang-en .floorplan-key > span[data-en] { display: inline-flex; }
 .key-outside { background: repeating-linear-gradient(45deg, #FAF8F4 0 3px, #E4DED2 3px 5px); border-style: dashed; }
 
 .floorplan-frame { padding: 22px; background: #F7F4EE; }
-/* Note under the plan for spaces on another floor (the shared balcony). */
+/* Note under the plan for spaces on another floor (the shared terrace). */
 .floorplan-extra { display: flex; align-items: center; gap: 22px; padding: 22px 26px; border-top: 1px solid rgba(18, 33, 24, 0.1); background: #fff; }
 .floorplan-extra img { flex: none; width: 108px; height: 108px; object-fit: cover; border-radius: var(--border-radius); }
 .floorplan-extra-label { margin: 0 0 6px; color: var(--color-secondary-text); font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
