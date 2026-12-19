@@ -459,12 +459,9 @@ body.lang-en .floorplan-key > span[data-en] { display: inline-flex; }
 .floorplan-svg .fp-name { font-family: var(--font-heading); font-size: 20px; fill: #122118; }
 .floorplan-svg .fp-name-sm { font-size: 17px; }
 .floorplan-svg .fp-outside { font-style: italic; fill: #6E7871; }
-.floorplan-svg .fp-area { font-family: var(--font-body); font-size: 11.5px; font-style: normal; font-weight: 600; letter-spacing: 1px; fill: #55635A; }
 .floorplan-svg .fp-note { font-family: var(--font-body); font-size: 9.5px; font-style: normal; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; fill: #6E7871; }
 .floorplan-svg .fp-entrance { fill: #836B2F; }
 .floorplan-svg .fp-entrance-arrow { fill: none; stroke: #836B2F; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.floorplan-svg .fp-dimensions path { fill: none; stroke: #836B2F; stroke-width: 1.2; }
-.floorplan-svg .fp-dimensions text { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 1px; fill: #55635A; }
 .floorplan-svg text[data-en] { display: none; }
 /* The bath label has a short form for phones, where the long one would run into the door. */
 @media (min-width: 769px) { .floorplan-svg .fp-narrow { display: none !important; } }
@@ -548,6 +545,46 @@ body.lang-en .floorplan-svg text[data-en] { display: inline; }
   .gallery-grid .gallery-item.large {
     grid-row: span 2;
   }
+}
+
+/* Landscape photos: four portrait season cards with a caption, then a row of wide views.
+   They reuse .gallery-item, so they open in the same lightbox as the apartment gallery. */
+.season-grid,
+.landscape-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.season-grid { margin-top: 50px; }
+.landscape-grid { margin-top: 20px; }
+.season-card { margin: 0; aspect-ratio: 4 / 5; }
+.landscape-grid .gallery-item { aspect-ratio: 3 / 2; }
+.season-card figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 56px 20px 16px;
+  background: linear-gradient(to bottom, transparent, rgba(18, 33, 24, 0.8));
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .season-grid,
+  .landscape-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .landscape-grid { margin-top: 14px; }
+}
+
+@media (max-width: 640px) {
+  .season-grid,
+  .landscape-grid { gap: 10px; }
+  .season-grid { margin-top: 30px; }
+  .landscape-grid { margin-top: 10px; }
+  .season-card figcaption { padding: 40px 14px 12px; font-size: 1.1rem; }
 }
 
 .gallery-item img {
@@ -955,9 +992,7 @@ footer {
   .floorplan-key { padding: 15px 18px; gap: 10px 18px; font-size: .68rem; }
   .floorplan-svg .fp-name { font-size: 27px; }
   .floorplan-svg .fp-name-sm { font-size: 24px; }
-  .floorplan-svg .fp-area { font-size: 20px; letter-spacing: 0; }
   .floorplan-svg .fp-note { font-size: 18px; letter-spacing: .3px; }
-  .floorplan-svg .fp-dimensions text { font-size: 20px; letter-spacing: 0; }
   .floorplan-svg .fp-wide { display: none !important; }
 }
 
@@ -1416,6 +1451,10 @@ footer {
   font-weight: 600;
   color: var(--color-primary);
 }
+
+/* Buttons set their own display, which would otherwise override the hidden attribute. */
+.inquiry-form [hidden] { display: none !important; }
+.inquiry-form [data-inquiry-copy] { margin-top: 12px; }
 
 .form-note {
   margin: 0;

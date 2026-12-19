@@ -337,50 +337,88 @@ document.querySelectorAll('[data-inquiry-form]').forEach((form) => {
   document.addEventListener('site:language', sync);
   sync();
 
+  // Offer select: labels follow the page language; a package button preselects its offer.
+  const offer = form.elements.offer;
+  const syncOffers = () => {
+    [...offer.options].forEach((option) => {
+      option.textContent = isEnglish() ? option.dataset.labelEn : option.dataset.labelDe;
+    });
+  };
+  document.addEventListener('site:language', syncOffers);
+  syncOffers();
+  document.querySelectorAll('a[data-offer]').forEach((link) => {
+    link.addEventListener('click', () => { offer.value = link.dataset.offer; });
+  });
+
+  const copyButton = form.querySelector('[data-inquiry-copy]');
+  let prepared = '';
+  copyButton.addEventListener('click', async () => {
+    const english = isEnglish();
+    try {
+      await navigator.clipboard.writeText(prepared);
+      status.textContent = english
+        ? `Copied. Paste the text into a new email to ${form.dataset.email}.`
+        : `Kopiert. Fügen Sie den Text in eine neue E-Mail an ${form.dataset.email} ein.`;
+    } catch {
+      status.textContent = english
+        ? `Copying is not possible here. Please write to ${form.dataset.email} or call us.`
+        : `Kopieren ist hier nicht möglich. Bitte schreiben Sie an ${form.dataset.email} oder rufen Sie uns an.`;
+    }
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const from = parse(arrival.value);
     const to = parse(departure.value);
     if (!from || !to || to <= from) return;
     const english = isEnglish();
-    const nights = nightsText(nightsBetween(from, to));
     const note = message.value.trim();
+    const chosen = offer.selectedOptions[0];
+    const offerName = offer.value ? (english ? chosen.dataset.mailEn : chosen.dataset.mailDe) : '';
 
+    // The fixed parts of the email use plain ASCII (no umlauts, no dashes): some versions of
+    // Outlook show such characters from a mailto link as garbled text.
     const subject = english
-      ? `Availability enquiry ${formatDate(from)} – ${formatDate(to)}`
-      : `Verfügbarkeitsanfrage ${formatDate(from)} – ${formatDate(to)}`;
+      ? `Enquiry ${offerName || 'holiday apartment'}: ${formatDate(from)} to ${formatDate(to)}`
+      : `Anfrage ${offerName || 'Ferienwohnung'}: ${formatDate(from)} bis ${formatDate(to)}`;
     const lines = english
       ? [
         'Dear Mr and Mrs Gieringer,',
         '',
-        'I would like to ask whether the holiday apartment on the Kapellenberg is available:',
+        'is the holiday apartment on the Kapellenberg still available for these dates?',
         '',
         `Arrival: ${formatDate(from)}`,
-        `Departure: ${formatDate(to)} (${nights})`,
+        `Departure: ${formatDate(to)} (${nightsText(nightsBetween(from, to))})`,
         `Guests: ${guests.value}`,
+        ...(offerName ? [`Offer: ${offerName}`] : []),
         ...(note ? ['', note] : []),
         '',
-        'Kind regards',
+        'Thank you and kind regards',
         name.value.trim()
       ]
       : [
         'Guten Tag Frau und Herr Gieringer,',
         '',
-        'ich möchte die Verfügbarkeit der Ferienwohnung am Kapellenberg anfragen:',
+        'ist die Ferienwohnung am Kapellenberg in diesem Zeitraum noch frei?',
         '',
         `Anreise: ${formatDate(from)}`,
-        `Abreise: ${formatDate(to)} (${nights})`,
+        `Abreise: ${formatDate(to)}`,
         `Personen: ${guests.value}`,
+        ...(offerName ? [`Angebot: ${offerName}`] : []),
         ...(note ? ['', note] : []),
         '',
-        'Mit freundlichen Grüßen',
+        'Vielen Dank im Voraus',
         name.value.trim()
       ];
 
     const email = form.dataset.email;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+    const body = lines.join('\r\n');
+    prepared = `${english ? 'To' : 'An'}: ${email}\n${english ? 'Subject' : 'Betreff'}: ${subject}\n\n${lines.join('\n')}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // Without a configured mail app nothing opens, so the prepared text can be copied instead.
+    copyButton.hidden = false;
     status.textContent = english
-      ? `Your email app should open now. If it does not, please write to ${email} or call us.`
-      : `Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie bitte an ${email} oder rufen Sie uns an.`;
+      ? 'Your email app should open now. Nothing happened? Then copy the enquiry text and send it from your own email account.'
+      : 'Ihr E-Mail-Programm sollte sich jetzt öffnen. Es passiert nichts? Dann kopieren Sie den Text der Anfrage und senden Sie ihn aus Ihrem eigenen E-Mail-Postfach.';
   });
 });
