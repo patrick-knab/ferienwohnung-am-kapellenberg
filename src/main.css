@@ -126,6 +126,7 @@ header {
   justify-content: space-between;
   align-items: center;
   z-index: 1000;
+  gap: 24px;
   background: transparent;
   transition: padding 0.4s ease, background-color 0.4s ease, backdrop-filter 0.4s ease;
 }
@@ -147,6 +148,19 @@ header.scrolled {
   text-decoration: none;
   letter-spacing: -0.5px;
   transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  white-space: nowrap;
+  flex: none;
+}
+
+/* Chapel signet of the logo; takes the text colour, the hill line stays gold. */
+.logo-mark {
+  height: 1.8em;
+  width: auto;
+  flex: none;
+  margin-top: -.2em;
 }
 
 header.scrolled .logo {
@@ -162,6 +176,7 @@ header.scrolled .logo {
 }
 
 .nav-links a {
+  white-space: nowrap;
   text-decoration: none;
   color: var(--color-white);
   font-size: 0.75rem;
@@ -852,11 +867,11 @@ footer {
 }
 
 .footer-logo {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 20px;
   display: block;
+  width: 360px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 22px -7px;
 }
 
 .footer-col h4 {
@@ -1051,8 +1066,8 @@ footer {
   display: none;
 }
 
-/* Laptops (1201–1440px): all links stay visible, just more compact. */
-@media (min-width: 1201px) and (max-width: 1440px) {
+/* Laptops (1201–1680px): all links stay visible, just more compact. */
+@media (min-width: 1201px) and (max-width: 1680px) {
 
   header,
   header.scrolled {
@@ -1084,6 +1099,28 @@ footer {
   .lang-switch {
     margin-right: 14px;
     gap: 7px;
+  }
+}
+
+/* Small laptops: tighter still, so logo, seven links and the button keep their distance. */
+@media (min-width: 1201px) and (max-width: 1320px) {
+
+  header,
+  header.scrolled {
+    gap: 18px;
+  }
+
+  .logo,
+  header.scrolled .logo {
+    font-size: 1.22rem;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .lang-switch {
+    margin-right: 10px;
   }
 }
 
@@ -1615,5 +1652,37 @@ footer {
   .lightbox-img {
     max-height: 72vh;
     max-height: 72dvh;
+  }
+}
+
+/* Credit line under the landscape photos. */
+.photo-credit {
+  margin-top: 18px;
+  text-align: right;
+  font-size: .875rem;
+  color: var(--color-text-muted);
+}
+
+/* Small phones: logo with signet, language switch and menu button must fit in one row. */
+@media (max-width: 380px) {
+
+  header,
+  header.scrolled {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 8px;
+  }
+
+  .logo,
+  header.scrolled .logo {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 340px) {
+
+  .logo,
+  header.scrolled .logo {
+    font-size: 1.05rem;
   }
 }
